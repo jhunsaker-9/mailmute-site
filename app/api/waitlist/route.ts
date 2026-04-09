@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
 
     // Check if already exists
     const { data: existing } = await supabaseAdmin
-      .from('waitlist')
+      .from('waitlist_signups')
       .select('id, confirmed')
       .eq('email', normalizedEmail)
       .single()
@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
     const confirmationToken = generateToken()
 
     // Insert new waitlist entry
-    const { error: insertError } = await supabaseAdmin.from('waitlist').insert({
+    const { error: insertError } = await supabaseAdmin.from('waitlist_signups').insert({
       email: normalizedEmail,
       confirmed: false,
       confirmation_token: confirmationToken,

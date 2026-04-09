@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
   }
 
   const { data, error } = await supabaseAdmin
-    .from('waitlist')
+    .from('waitlist_signups')
     .select('id, confirmed')
     .eq('email', email.toLowerCase())
     .eq('confirmation_token', token)
@@ -28,7 +28,7 @@ export async function GET(req: NextRequest) {
   }
 
   await supabaseAdmin
-    .from('waitlist')
+    .from('waitlist_signups')
     .update({ confirmed: true, confirmation_token: null })
     .eq('id', data.id)
 

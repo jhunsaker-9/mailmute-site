@@ -5,7 +5,7 @@ import Link from 'next/link'
 async function getWaitlistCount(): Promise<number> {
   try {
     const { count } = await supabaseAdmin
-      .from('waitlist')
+      .from('waitlist_signups')
       .select('*', { count: 'exact', head: true })
       .eq('confirmed', true)
     return count ?? 0
